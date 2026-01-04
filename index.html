@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Copa San Cristóbal - Lima <span id="year"></span></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f6f8; margin:0 }
+    header { background:#0b3c5d; color:white; padding:15px; text-align:center }
+    nav button { margin:5px; padding:10px; cursor:pointer }
+    section { display:none; padding:20px }
+    section.active { display:block }
+    table { width:100%; border-collapse:collapse }
+    th,td { border:1px solid #ccc; padding:8px; text-align:center }
+    th { background:#ddd }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏆 Copa San Cristóbal – Lima <span id="yearText"></span></h1>
+</header>
+
+<nav style="text-align:center">
+  <button onclick="show('posiciones')">Posiciones</button>
+  <button onclick="show('resultados')">Resultados</button>
+  <button onclick="show('goleadores')">Goleadores</button>
+  <button onclick="show('tarjetas')">Tarjetas</button>
+  <button onclick="show('calendario')">Calendario</button>
+</nav>
+
+<section id="posiciones" class="active">
+  <h2>Tabla de posiciones</h2>
+  <table>
+    <tr><th>Equipo</th><th>PTS</th><th>PJ</th><th>GF</th><th>GC</th></tr>
+    <tr><td>San Cristóbal</td><td>3</td><td>1</td><td>2</td><td>1</td></tr>
+    <tr><td>Juventud Lima</td><td>0</td><td>1</td><td>1</td><td>2</td></tr>
+  </table>
+</section>
+
+<section id="resultados">
+  <h2>Resultados</h2>
+  <p>San Cristóbal 2 - 1 Juventud Lima</p>
+</section>
+
+<section id="goleadores">
+  <h2>Goleadores</h2>
+  <ul>
+    <li>Juan Pérez (San Cristóbal) – 1</li>
+    <li>Carlos Díaz (Juventud Lima) – 1</li>
+  </ul>
+</section>
+
+<section id="tarjetas">
+  <h2>Tarjetas</h2>
+  <ul>
+    <li>Juan Pérez – Amarilla</li>
+    <li>Pedro Ruiz – Roja</li>
+  </ul>
+</section>
+
+<section id="calendario">
+  <h2>Calendario</h2>
+  <p>Fecha 1 – 10/03/2026</p>
+</section>
+
+<script>
+  const torneoYear = 2026;
+  document.getElementById("yearText").textContent = torneoYear;
+
+  function show(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+</script>
+
+</body>
+</html>
